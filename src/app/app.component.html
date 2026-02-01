@@ -1,0 +1,49 @@
+<div class="container">
+  <header>
+    <h1>LaTeX Math Preview</h1>
+    <p class="subtitle">Type LaTeX math expressions and see them rendered in real-time</p>
+  </header>
+
+  <main class="main-content">
+    <div class="input-section">
+      <label for="latex-input" class="input-label">LaTeX Expression</label>
+      <textarea
+        id="latex-input"
+        class="latex-input"
+        [(ngModel)]="latexInput"
+        (ngModelChange)="onInputChange($event)"
+        placeholder="Enter LaTeX math (e.g., x^2 + y^2 = r^2, \frac{a}{b}, \sqrt{x})"
+        rows="4"
+      ></textarea>
+      <div class="examples">
+        <p class="examples-title">Try these examples:</p>
+        <div class="example-buttons">
+          <button (click)="onInputChange('x^2 + y^2 = r^2')" class="example-btn">Quadratic</button>
+          <button (click)="onInputChange('\\frac{a}{b}')" class="example-btn">Fraction</button>
+          <button (click)="onInputChange('\\sqrt{x}')" class="example-btn">Square Root</button>
+          <button (click)="onInputChange('\\int_0^\\infty e^{-x} dx')" class="example-btn">Integral</button>
+          <button (click)="onInputChange('\\sum_{i=1}^{n} i')" class="example-btn">Summation</button>
+          <button (click)="onInputChange('\\alpha + \\beta = \\gamma')" class="example-btn">Greek Letters</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="preview-section">
+      <label class="preview-label">Preview</label>
+      <div class="preview-container">
+        <div 
+          *ngIf="hasRenderedHtml && !errorMessage" 
+          class="math-preview"
+          [innerHTML]="renderedHtml"
+        ></div>
+        <div *ngIf="errorMessage" class="error-message">
+          <span class="error-icon">⚠️</span>
+          <span>{{ errorMessage }}</span>
+        </div>
+        <div *ngIf="!renderedHtml && !errorMessage && !latexInput" class="placeholder">
+          <p>Your rendered math will appear here...</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

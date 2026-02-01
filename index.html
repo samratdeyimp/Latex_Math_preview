@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    hello
+    <script>
+        console.log('Hello, world!');
+        fetch("https://track.delhivery.com/c/api/pin-codes/json/?filter_codes=712221", {
+  method: "GET",
+  headers: {
+    "Content-Type": "application/json",
+    "Authorization": "Token 70b3bffd67e6dfd6c646dd",
+    "Access-Control-Allow-Origin": "*"
+
+  }
+})
+  .then(response => {
+    if (!response.ok) {
+      throw new Error("Network response was not ok: " + response.statusText);
+    }
+    return response.json();
+  })
+  .then(data => {
+    console.log("Response Data:", data);
+  })
+  .catch(error => {
+    console.error("Fetch error:", error);
+  });
+
+        </script>
+</body>
+</html>
